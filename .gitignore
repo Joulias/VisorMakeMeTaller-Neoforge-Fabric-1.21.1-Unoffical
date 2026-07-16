@@ -1,0 +1,9 @@
+.gradle/
+.architectury-transformer/
+.idea/
+out/
+run/
+**/build/
+*.iml
+*.log
+libs/*.jar

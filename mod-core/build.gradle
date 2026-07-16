@@ -1,0 +1,8 @@
+architectury { common(rootProject.enabled_platforms.split(',')) }
+
+dependencies {
+    compileOnly 'net.fabricmc:sponge-mixin:0.15.2+mixin.0.8.7'
+    annotationProcessor 'net.fabricmc:sponge-mixin:0.15.2+mixin.0.8.7'
+    def visor = rootProject.ext.resolveVisorJar.call()
+    modImplementation files(visor)
+}

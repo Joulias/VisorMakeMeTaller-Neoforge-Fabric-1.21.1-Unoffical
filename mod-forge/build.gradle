@@ -1,0 +1,45 @@
+plugins { alias(libs.plugins.shadow) }
+
+architectury {
+    platformSetupLoomIde()
+    neoForge {
+        platformPackage = "forge"
+    }
+}
+
+configurations {
+    common
+    shadowCommon
+    compileClasspath.extendsFrom common
+    runtimeClasspath.extendsFrom common
+    developmentNeoForge.extendsFrom common
+}
+
+version = "${rootProject.version}-NeoForge-1.21.1"
+
+dependencies {
+    def visor = rootProject.ext.resolveVisorJar.call()
+    modImplementation files(visor)
+    neoForge "net.neoforged:neoforge:${libs.versions.neoforgeVersion.get()}"
+    shadowCommon(project(path: ':mod-core', configuration: 'transformProductionNeoForge')) { transitive = false }
+    common(project(path: ':mod-core', configuration: 'namedElements')) { transitive = false }
+}
+
+processResources {
+    inputs.property 'version', parent.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand version: parent.version }
+}
+
+shadowJar {
+    exclude 'architectury.common.json'
+    exclude 'org.joml/**'
+    exclude 'org.slf4j/**'
+    configurations = [project.configurations.shadowCommon]
+    archiveClassifier.set('dev-shadow')
+}
+
+remapJar {
+    input.set shadowJar.archiveFile
+    dependsOn shadowJar
+    archiveClassifier.set('')
+}

@@ -1,0 +1,41 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "LGPLv3"
+
+[[mods]]
+modId = "visor_make_me_taller"
+version = "${version}"
+displayName = "VisorMakeMeTaller"
+authors = "Joulias"
+description = '''VisorMakeMeTaller is an addon that allows you to change your height in the game.
+
+To change your height go into VR Settings then Setup Addons and you should be able to adjust your height there. You can choose anywhere from 3ft-7ft or pick the Minecraft option which would set you to the proper height of the Minecraft player model.
+
+This addon should help improve the experience by not making you feel so "small" in the world of Minecraft. This helps greatly for those who want to play while sitting down.
+
+Note:
+This addon was made for Visor 0.4.0 I am unsure if it will work on earlier versions or newer ones when they release.'''
+
+[[dependencies.visor_make_me_taller]]
+modId = "visor"
+type = "required"
+versionRange = "[0.4.0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.visor_make_me_taller]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.234,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.visor_make_me_taller]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[mixins]]
+config = "visor_make_me_taller.mixins.json"
