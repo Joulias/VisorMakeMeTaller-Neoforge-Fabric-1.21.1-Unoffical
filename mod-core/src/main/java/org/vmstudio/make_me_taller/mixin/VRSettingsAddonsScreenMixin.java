@@ -14,16 +14,16 @@ import java.util.stream.Stream;
  * Works around Visor 0.4.0 skipping an addon after it encounters an addon
  * without a settings screen while assembling its two-column addon list.
  */
-@Mixin(value = VRSettingsAddonsScreen.class, remap = false)
+@Mixin(VRSettingsAddonsScreen.class)
 public abstract class VRSettingsAddonsScreenMixin {
     @Redirect(
             method = "init()V",
             at = @At(
                     value = "INVOKE",
-                    target = "Ljava/util/Collection;stream()Ljava/util/stream/Stream;"
+                    target = "Ljava/util/Collection;stream()Ljava/util/stream/Stream;",
+                    remap = false
             ),
-            require = 1,
-            remap = false
+            require = 1
     )
     private Stream<VisorAddon> visorMakeMeTaller$onlyConfigurableAddons(
             Collection<VisorAddon> addons

@@ -18,7 +18,7 @@ configurations {
 version = "${rootProject.version}-NeoForge-1.21.1"
 
 dependencies {
-    def visor = rootProject.ext.resolveVisorJar.call()
+    def visor = rootProject.ext.resolveVisorNeoForgeJar.call()
     modImplementation files(visor)
     neoForge "net.neoforged:neoforge:${libs.versions.neoforgeVersion.get()}"
     shadowCommon(project(path: ':mod-core', configuration: 'transformProductionNeoForge')) { transitive = false }

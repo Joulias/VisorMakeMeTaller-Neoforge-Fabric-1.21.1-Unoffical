@@ -18,8 +18,9 @@ group = project_group
 archivesBaseName = project_name
 tasks.named('jar') { enabled = false }
 
-ext.resolveVisorJar = {
-    def configuredPath = rootProject.findProperty('local_visor_jar')
+ext.resolveVisorNeoForgeJar = {
+    def configuredPath = rootProject.findProperty('local_visor_neoforge_jar')
+            ?: rootProject.findProperty('local_visor_jar')
             ?: System.getenv('VISOR_NEOFORGE_JAR')
     def visorJar = configuredPath
             ? rootProject.file(configuredPath.toString())
@@ -28,7 +29,22 @@ ext.resolveVisorJar = {
         throw new GradleException(
                 "Missing NeoForge Visor dependency: ${visorJar}. " +
                 "Place it in libs, set VISOR_NEOFORGE_JAR, or pass " +
-                "-Plocal_visor_jar=<path>.")
+                "-Plocal_visor_neoforge_jar=<path>.")
+    }
+    return visorJar
+}
+
+ext.resolveVisorFabricJar = {
+    def configuredPath = rootProject.findProperty('local_visor_fabric_jar')
+            ?: System.getenv('VISOR_FABRIC_JAR')
+    def visorJar = configuredPath
+            ? rootProject.file(configuredPath.toString())
+            : rootProject.file('libs/Visor-0.4.0-Fabric-1.21.1-Unofficial.jar')
+    if (!visorJar.isFile()) {
+        throw new GradleException(
+                "Missing Fabric Visor dependency: ${visorJar}. " +
+                "Place it in libs, set VISOR_FABRIC_JAR, or pass " +
+                "-Plocal_visor_fabric_jar=<path>.")
     }
     return visorJar
 }

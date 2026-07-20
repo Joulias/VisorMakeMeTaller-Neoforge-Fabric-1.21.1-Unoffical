@@ -1,19 +1,17 @@
-# VisorMakeMeTaller Neoforge 1.21.1 Unoffical
+# VisorMakeMeTaller NeoForge & Fabric 1.21.1 Unofficial
 
-This is the unofficial NeoForge 1.21.1 version of VisorMakeMeTaller.
+VisorMakeMeTaller is a Visor addon that lets you change your in-game height.
 
 > [!WARNING]
-> This addon will **NOT** work with any official release of Visor. It only works with `Visor-0.4.0-NeoForge-1.21.1-Unofficial`.
+> These builds will **NOT** work with official Visor releases. Use the matching unofficial Visor 0.4.0 build for your loader:
+> - `Visor-0.4.0-NeoForge-1.21.1-Unofficial`
+> - `Visor-0.4.0-Fabric-1.21.1-Unofficial`
 
-VisorMakeMeTaller is an addon for Visor that allows you to change your height in the game.
-
-To change your height go into VR Settings then Setup Addons and you should be able to adjust your height there. You can choose anywhere from 3ft-7ft or pick the Minecraft option which would set you to the proper height of the Minecraft player model.
-
-This addon should help improve the experience by not making you feel so "small" in the world of Minecraft. This helps greatly for those who want to play while sitting down.
+Open **VR Settings → Setup Addons → VisorMakeMeTaller** to configure it. You can use calibrated height, the normal Minecraft camera height, or a custom height from 3–7 feet. Camera-offset and experimental world-scale adjustment modes are available.
 
 ## Compatibility
 
 - Minecraft 1.21.1
-- NeoForge 21.1.234 or newer
-- `Visor-0.4.0-NeoForge-1.21.1-Unofficial` only
 - Java 21
+- NeoForge 21.1.234 or newer, with the matching unofficial NeoForge Visor build
+- Fabric Loader 0.18.4 or newer and Fabric API 0.116.13 or newer, with the matching unofficial Fabric Visor build

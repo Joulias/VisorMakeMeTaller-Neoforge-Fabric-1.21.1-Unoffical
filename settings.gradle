@@ -24,5 +24,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = 'VisorMakeMeTaller-Neoforge-1.21.1-Unoffical'
-include 'mod-core', 'mod-forge'
+rootProject.name = 'VisorMakeMeTaller-Neoforge-Fabric-1.21.1-Unoffical'
+include 'mod-core', 'mod-forge', 'mod-fabric'

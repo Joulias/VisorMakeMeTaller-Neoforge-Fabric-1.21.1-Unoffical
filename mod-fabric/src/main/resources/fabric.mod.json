@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "visor_make_me_taller",
+  "version": "${version}",
+  "name": "VisorMakeMeTaller",
+  "description": "A Visor addon that provides calibrated, Minecraft, and custom height modes with camera-offset and world-scale adjustment options. This build is only compatible with Visor-0.4.0-Fabric-1.21.1-Unofficial.",
+  "authors": [
+    "Joulias"
+  ],
+  "license": "LGPLv3",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "org.vmstudio.make_me_taller.loader.fabric.VisorMakeMeTallerMod"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "visor_make_me_taller.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "fabric-api": ">=0.116.13",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "visor": "=0.4.0"
+  }
+}
